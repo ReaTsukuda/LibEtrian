@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibEtrian", "LibEtrian\LibEtrian.csproj", "{DBD01AF8-6436-47D8-943B-19AD44CAD2DC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapDummy", "MapDummy\MapDummy.csproj", "{A79FBF5C-EBAD-402E-8A5B-E4293624F553}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{DBD01AF8-6436-47D8-943B-19AD44CAD2DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DBD01AF8-6436-47D8-943B-19AD44CAD2DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DBD01AF8-6436-47D8-943B-19AD44CAD2DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A79FBF5C-EBAD-402E-8A5B-E4293624F553}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A79FBF5C-EBAD-402E-8A5B-E4293624F553}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A79FBF5C-EBAD-402E-8A5B-E4293624F553}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A79FBF5C-EBAD-402E-8A5B-E4293624F553}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

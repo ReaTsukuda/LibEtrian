@@ -12,7 +12,7 @@ public static class TableBuilder
   /// <typeparam name="T">The type the table is built out of.</typeparam>
   /// <returns>A List containing the constructed table entries.</returns>
   /// <exception cref="InvalidDataException">Thrown when there are issues with the T or the args.</exception>
-  public static List<T> BuildTable<T>(string path)
+  public static List<T> BuildTable<T>(string path, S32 offset = 0)
   {
     var data = File.ReadAllBytes(path);
     if (Attribute.GetCustomAttribute(typeof(T), typeof(TableComponentAttribute)) 
@@ -21,7 +21,7 @@ public static class TableBuilder
       throw new InvalidDataException($"BuildTable called on {typeof(T)}, " +
                                      $"which is not marked with TableComponentAttribute.");
     }
-    if (data.Length % attr.Length != 0)
+    if ((data.Length - offset) % attr.Length != 0)
     {
       throw new InvalidDataException($"Table length is not cleanly divisible by the " +
                                      $"entry length (0x{attr.Length:X2}).");
@@ -33,6 +33,7 @@ public static class TableBuilder
                                      $"which does not have a U8[] constructor.");
     }
     return data
+      .Skip(offset)
       .Split(attr.Length)
       .Select(e => (T)ctor.Invoke([e]))
       .ToList();
@@ -98,6 +99,11 @@ public static class TableBuilder
     {
       throw new InvalidDataException($"BuildTable called on {typeof(T)}, " +
                                      $"which does not have a U8[] constructor.");
+    }
+    // Return an empty list if count is 0, since a count of 0 would probably bug out the below LINQ statement real bad.
+    if (count == 0)
+    {
+      return [];
     }
     return data
       .Split(attr.Length)

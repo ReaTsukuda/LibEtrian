@@ -232,6 +232,8 @@ public class CharacterEO5(U8[] data)
         equipmentBytes.OverwriteRange(BitConverter.GetBytes(eqt.eq.Rank), 2 + (eqt.i * 4));
       });
     buffer.OverwriteRange(equipmentBytes, 0x10);
+    buffer.OverwriteRange(BitConverter.GetBytes(CurrentHp), 0x0AC);
+    buffer.OverwriteRange(BitConverter.GetBytes(CurrentTp), 0x0AE);
     buffer.OverwriteRange(BitConverter.GetBytes(Exp), 0x0B0);
     buffer.OverwriteRange(ClassSkillLevels, 0x0CA);
     buffer.OverwriteRange(RaceSkillLevels, 0x0DE);
