@@ -26,7 +26,13 @@ public class GlobalNameTable : List<string>
   [
     EquipItemNameKey,
     UseItemNameKey,
-    SkyItemNameKey,
+    SkyItemNameKey
+  ];
+
+  private static readonly List<string> ExpectedEOUKeys =
+  [
+    EquipItemNameKey,
+    UseItemNameKey
   ];
 
   private static readonly List<string> ExpectedEO2UKeys =
@@ -43,6 +49,12 @@ public class GlobalNameTable : List<string>
     FoodItemNameKey
   ];
 
+  private static readonly List<string> ExpectedEONKeys =
+  [
+    EquipItemNameKey,
+    UseItemNameKey
+  ];
+
   public GlobalNameTable(Dictionary<string, string> paths, Games game)
   {
     switch (game)
@@ -53,11 +65,17 @@ public class GlobalNameTable : List<string>
       case Games.EO4:
         BuildEO4(paths);
         break;
+      case Games.EOU:
+        BuildEOU(paths);
+        break;
       case Games.EO2U:
         BuildEO2U(paths);
         break;
       case Games.EO5:
         BuildEO5(paths);
+        break;
+      case Games.EON:
+        BuildEON(paths);
         break;
       default:
         Console.WriteLine($"Unsupported game for GlobalNameTable: {game}");
@@ -92,6 +110,18 @@ public class GlobalNameTable : List<string>
         .Concat(new Table(paths[SkyItemNameKey]))));
   }
 
+  private void BuildEOU(Dictionary<string, string> paths)
+  {
+    if (ExpectedEOUKeys.Any(key => !paths.ContainsKey(key)))
+    {
+      throw new ArgumentException($"GlobalNameTable is missing required keys: " +
+                                  $"{string.Join(", ", ExpectedEOUKeys.Where(key => !paths.ContainsKey(key)))}");
+    }
+    AddRange(new Table(paths[EquipItemNameKey])
+      .Concat(Enumerable.Repeat("Dummy", 29))
+      .Concat(new Table(paths[UseItemNameKey]).Skip(1)));
+  }
+
   private void BuildEO2U(Dictionary<string, string> paths)
   {
     if (ExpectedEO2UKeys.Any(key => !paths.ContainsKey(key)))
@@ -116,5 +146,16 @@ public class GlobalNameTable : List<string>
       .Concat(new Table(paths[UseItemNameKey]).Skip(1))
       .Concat(Enumerable.Repeat("Dummy", 200))
       .Concat(new Table(paths[FoodItemNameKey])));
+  }
+
+  private void BuildEON(Dictionary<string, string> paths)
+  {
+    if (ExpectedEONKeys.Any(key => !paths.ContainsKey(key)))
+    {
+      throw new ArgumentException($"GlobalNameTable is missing required keys: " +
+                                  $"{string.Join(", ", ExpectedEONKeys.Where(key => !paths.ContainsKey(key)))}");
+    }
+    AddRange(new Table(paths[EquipItemNameKey])
+      .Concat(new Table(paths[UseItemNameKey]).Skip(1)));
   }
 }

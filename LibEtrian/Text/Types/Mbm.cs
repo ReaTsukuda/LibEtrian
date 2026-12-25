@@ -7,7 +7,7 @@ namespace LibEtrian.Text.Types;
 public class Mbm : List<MbmEntry?>
 {
   private readonly List<S32> EntryIds = [];
-  private Encoding SjisEncoding;
+  private readonly Encoding SjisEncoding;
 
   /// <summary>
   /// Whether null entries cause the entry index to increment. False for EO3 to EO2U, true for EO5 and EON.
@@ -184,6 +184,11 @@ public class Mbm : List<MbmEntry?>
         {
           positionOffset += 1;
         }
+        shortArguments -= 1; // This feels like it'll break something. *Surely* it'll break something.
+                             // It didn't break anything. I don't fully understand why, but not decrementing
+                             // shortArguments was working for VO calls in EO5, but in EON was causing control codes
+                             // immediately following VO calls to get eaten, leaving garbage in the output. Doing this
+                             // fixes EON while having no visible adverse effects on EO5, so I'm leaving it for now.
         break;
       // Short arguments
       default:
@@ -209,6 +214,6 @@ public class Mbm : List<MbmEntry?>
     }
     positionOffset += (2 * (shortArguments + 1));
     controlCode.StringArgument = stringArgument.ToString().Normalize(NormalizationForm.FormKC);
-    return new ValueTuple<MbmControlCode, S32>(controlCode, positionOffset);
+    return (controlCode, positionOffset);
   }
 }
